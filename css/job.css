@@ -1,0 +1,338 @@
+/*Разработчик Филатова Ю.Д.*/
+
+/* Фильтры и поиск */
+.filters_section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+
+.filter_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter_tag {
+    padding: 8px 20px;
+    background: #f0f2f5;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 15px;
+}
+
+.filter_tag.active {
+    background: #0000B9;
+    color: white;
+}
+
+.filter_tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Карточки вакансий */
+.vacancies_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 35px;
+    margin-bottom: 50px;
+}
+
+.vacancy_card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.vacancy_card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Стили для заголовка вакансии с изображением */
+.vacancy_header {
+    color: white;
+    position: relative;
+    min-height: 150px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px 15px 0 0;
+    overflow: hidden;
+}
+
+/* Затемнение для лучшей читаемости текста на фоне изображения */
+.header_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, #0000009a, #0000b900);
+    z-index: 1;
+}
+
+.vacancy_header h3,
+.vacancy_header {
+    position: relative;
+    z-index: 2;
+}
+
+.vacancy_title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    max-width: 80%;
+}
+
+.vacancy_badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.116);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 10px;
+    color: #ffffff;
+    white-space: nowrap;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.541);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.vacancy_body {
+    padding: 30px 30px 0px 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.vacancy_salary {
+    font-size: 20px;
+    color: #00006e;
+    margin: 0px 0 20px 0;
+    font-family: 'Montserrat';
+}
+
+.vacancy_description {
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Контейнер для текста с ограничением высоты */
+.vacancy_description_content {
+    max-height: 140px; /* Фиксированная высота для описания */
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    position: relative;
+}
+
+/* Затемнение внизу для скрытого текста */
+.vacancy_description_content:not(.expanded)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(to top, rgb(255, 255, 255), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+/* Убираем затемнение при раскрытии */
+.vacancy_description_content.expanded::after {
+    opacity: 0;
+}
+
+/* Полное раскрытие текста */
+.vacancy_description_content.expanded {
+    max-height: 1000px; /* Большое значение для полного раскрытия */
+}
+
+/* Кнопка "Далее..." */
+.read_more_btn {
+    background: transparent;
+    border: none;
+    color: #0000B9;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 0;
+    font-size: 14px;
+    text-align: left;
+    margin-top: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.read_more_btn:hover {
+    color: #000099;
+}
+
+.read_more_btn i {
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.read_more_btn.active i {
+    transform: rotate(180deg);
+}
+
+/* Для мобильных устройств - немного увеличиваем высоту */
+@media (max-width: 768px) {
+    .vacancy_description_content {
+        max-height: 150px;
+    }
+}
+
+.vacancy_description h4 {
+    color: #0000B9;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.vacancy_description ul {
+    padding-left: 20px;
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.vacancy_description p {
+    font-size: 15px;
+    color: #777777;
+    line-height: 1.5;
+}
+
+.vacancy_description li {
+    margin-bottom: 8px;
+    position: relative;
+    list-style: none;
+}
+
+.vacancy_description li:before {
+    content: "•";
+    color: #0000B9;
+    font-weight: bold;
+    display: inline-block;
+    width: 16px;
+    margin-left: -16px;
+}
+
+.vacancy_footer {
+    padding: 20px 30px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+}
+
+.vacancy_actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn_apply {
+    flex: 1;
+    background: #0000B9;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 16px;
+}
+
+.btn_apply:hover {
+    background: #0000B9;
+    transform: translateY(-2px);
+}
+
+/* Контакты */
+.contacts_section {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 50px;
+    margin-top: 50px;
+}
+
+.contacts_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.contact_item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.contact_icon {
+    width: 60px;
+    height: 60px;
+    background: #f0f2ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #0000B9;
+}
+
+.contact_info h4 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.contact_info p {
+    color: #666;
+}
+
+
+/* Для адаптивности */
+@media (max-width: 768px) {
+    .vacancy_header {
+        min-height: 130px;
+        padding: 20px;
+    }
+
+    .vacancy_title {
+        font-size: 18px;
+        max-width: 70%;
+    }
+
+    .vacancy_badge {
+        top: 15px;
+        right: 15px;
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .vacancy_salary {
+        font-size: 20px;
+    }
+}

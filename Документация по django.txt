@@ -1,0 +1,11 @@
+Если не работает прокси: pip install django --proxy http://USERNAME:PASSWORD@proxy_address:port
+pip install django --proxy http://userappl:bynthytn@vbflxproxyap:93    
+
+Для реакта:
+npm config set proxy http://userappl:bynthytn@vbflxproxyap:93
+npm config set https-proxy http://userappl:bynthytn@vbflxproxyap:93
+
+
+Если не отображается css и js> Reload with Extensions Disabled
+
+vk1.a.WyqkvYy0gXiVscSwTaNLuxTaaJ0R5bs9p7VILePIpJBNa7xkI0thjsg4jV8aM6EgrY1WoWF2-7MneBSOMyrCnZUmBNqUmVcQqBJdXV5wt_YnFYJh7mzxkDLffh1torD5a-vSe0o0elXlOwSoInXsaHD21qHP8TnoXlsb5YSRuoec3yg4lnW4V3_K2NhwG41XAr1SZ9Kwt0-XMk9v03giMg
